@@ -8,7 +8,7 @@ const cors = require("cors");
 app.use(cors({
   origin: [
     "http://localhost:5173",
-    "https://your-frontend.vercel.app"
+    "https://votingpage-theta.vercel.app/"
   ],
   credentials: true
 }));
