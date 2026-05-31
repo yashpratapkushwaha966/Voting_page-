@@ -5,10 +5,12 @@ require('dotenv').config();
 
 const cors = require("cors");
 
+const cors = require("cors");
+
 app.use(cors({
   origin: [
     "http://localhost:5173",
-    "https://votingpage-theta.vercel.app/"
+    "https://votingpage-theta.vercel.app"
   ],
   credentials: true
 }));
