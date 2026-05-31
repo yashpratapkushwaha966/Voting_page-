@@ -1,11 +1,10 @@
-const express = require('express')
+const express = require("express");
+const cors = require("cors");
+require("dotenv").config();
+
+require("./db");
+
 const app = express();
-const db = require('./db');
-require('dotenv').config();
-
-const cors = require("cors");
-
-const cors = require("cors");
 
 app.use(cors({
   origin: [
@@ -15,20 +14,20 @@ app.use(cors({
   credentials: true
 }));
 
-const bodyParser = require('body-parser'); 
-app.use(bodyParser.json()); // req.body
+app.use(express.json());
+
+const userRoutes = require("./routes/userRoutes");
+const candidateRoutes = require("./routes/candidateRoutes");
+
+app.use("/user", userRoutes);
+app.use("/candidate", candidateRoutes);
+
+app.get("/", (req, res) => {
+  res.send("Voting API is running");
+});
+
 const PORT = process.env.PORT || 3000;
 
-// Import the router files
-const userRoutes = require('./routes/userRoutes');
-const candidateRoutes = require('./routes/candidateRoutes');
-
-// Use the routers
-app.use('/user', userRoutes);
-app.use('/candidate', candidateRoutes);
-
-
-
-app.listen(PORT, ()=>{
-    console.log('listening on port 3000');
-})
+app.listen(PORT, () => {
+  console.log(`listening on port ${PORT}`);
+});
